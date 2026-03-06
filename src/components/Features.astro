@@ -1,0 +1,114 @@
+---
+const features = [
+	{
+		icon: '🩺',
+		title: 'Consultas Virtuales',
+		description: 'Videollamadas HD con médicos certificados. Atención personalizada desde cualquier lugar.'
+	},
+	{
+		icon: '⏰',
+		title: 'Disponibilidad 24/7',
+		description: 'Acceso a profesionales de la salud en cualquier momento del día, todos los días del año.'
+	},
+	{
+		icon: '📱',
+		title: 'App Móvil',
+		description: 'Gestiona tus consultas, recetas y historial médico desde tu smartphone.'
+	},
+	{
+		icon: '🔒',
+		title: 'Datos Seguros',
+		description: 'Encriptación end-to-end y cumplimiento total con normativas de protección de datos.'
+	},
+	{
+		icon: '💊',
+		title: 'Recetas Digitales',
+		description: 'Recibe tus prescripciones médicas al instante, válidas en farmacias en línea.'
+	},
+	{
+		icon: '📊',
+		title: 'Historial Médico',
+		description: 'Todo tu historial clínico centralizado y accesible en un solo lugar.'
+	}
+];
+---
+
+<section id="features" class="features">
+	<div class="container">
+		<div class="section-header">
+			<h2>¿Por qué elegir Médico Online?</h2>
+			<p>Una plataforma completa diseñada para tu bienestar</p>
+		</div>
+		<div class="features-grid">
+			{features.map((feature) => (
+				<article class="feature-card">
+					<div class="feature-icon">{feature.icon}</div>
+					<h3>{feature.title}</h3>
+					<p>{feature.description}</p>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.features {
+		background-color: var(--color-bg-light);
+	}
+
+	.section-header {
+		text-align: center;
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.section-header h2 {
+		color: var(--color-text);
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.section-header p {
+		color: var(--color-text-light);
+		font-size: 1.25rem;
+	}
+
+	.features-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: var(--spacing-md);
+	}
+
+	.feature-card {
+		background: white;
+		padding: var(--spacing-md);
+		border-radius: var(--border-radius);
+		box-shadow: var(--shadow-sm);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.feature-card:hover {
+		transform: translateY(-5px);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.feature-icon {
+		font-size: 3rem;
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.feature-card h3 {
+		color: var(--color-text);
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.feature-card p {
+		color: var(--color-text-light);
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 768px) {
+		.features-grid {
+			grid-template-columns: 1fr;
+			gap: var(--spacing-sm);
+		}
+	}
+</style>

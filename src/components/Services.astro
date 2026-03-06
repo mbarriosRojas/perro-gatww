@@ -1,0 +1,203 @@
+---
+const services = [
+	{
+		title: 'Medicina General',
+		price: '$25',
+		features: [
+			'Consulta médica completa',
+			'Diagnóstico preliminar',
+			'Receta digital',
+			'Seguimiento incluido'
+		],
+		highlighted: false
+	},
+	{
+		title: 'Especialistas',
+		price: '$45',
+		features: [
+			'Acceso a especialistas',
+			'Cardiología, Dermatología, etc.',
+			'Análisis detallado',
+			'Plan de tratamiento',
+			'Seguimiento personalizado'
+		],
+		highlighted: true
+	},
+	{
+		title: 'Urgencias',
+		price: '$35',
+		features: [
+			'Atención inmediata',
+			'Disponible 24/7',
+			'Respuesta en 5 minutos',
+			'Receta de emergencia'
+		],
+		highlighted: false
+	}
+];
+---
+
+<section id="services" class="services">
+	<div class="container">
+		<div class="section-header">
+			<h2>Nuestros Servicios</h2>
+			<p>Planes flexibles adaptados a tus necesidades</p>
+		</div>
+		<div class="services-grid">
+			{services.map((service) => (
+				<article class={`service-card ${service.highlighted ? 'highlighted' : ''}`}>
+					{service.highlighted && <div class="badge">Más Popular</div>}
+					<h3>{service.title}</h3>
+					<div class="price">
+						<span class="amount">{service.price}</span>
+						<span class="period">por consulta</span>
+					</div>
+					<ul class="features-list">
+						{service.features.map((feature) => (
+							<li>
+								<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+									<circle cx="10" cy="10" r="10" fill="#00c896"/>
+									<path d="M6 10L9 13L14 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+								{feature}
+							</li>
+						))}
+					</ul>
+					<a href="#cta" class={`button ${service.highlighted ? 'button-primary' : 'button-outline'}`}>
+						Agendar Ahora
+					</a>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.services {
+		background: linear-gradient(to bottom, white, var(--color-bg-light));
+	}
+
+	.section-header {
+		text-align: center;
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.section-header h2 {
+		color: var(--color-text);
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.section-header p {
+		color: var(--color-text-light);
+		font-size: 1.25rem;
+	}
+
+	.services-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: var(--spacing-md);
+		align-items: start;
+	}
+
+	.service-card {
+		background: white;
+		padding: var(--spacing-md);
+		border-radius: var(--border-radius);
+		box-shadow: var(--shadow-sm);
+		border: 2px solid var(--color-border);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+		display: flex;
+		flex-direction: column;
+		position: relative;
+	}
+
+	.service-card:hover {
+		transform: translateY(-5px);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.service-card.highlighted {
+		border-color: var(--color-primary);
+		box-shadow: var(--shadow-md);
+		transform: scale(1.05);
+	}
+
+	.service-card.highlighted:hover {
+		transform: scale(1.05) translateY(-5px);
+	}
+
+	.badge {
+		position: absolute;
+		top: -12px;
+		right: var(--spacing-md);
+		background: var(--color-primary);
+		color: white;
+		padding: 0.25rem 1rem;
+		border-radius: 20px;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	.service-card h3 {
+		color: var(--color-text);
+		margin-bottom: var(--spacing-md);
+		margin-top: var(--spacing-sm);
+	}
+
+	.price {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		margin-bottom: var(--spacing-md);
+		padding-bottom: var(--spacing-md);
+		border-bottom: 2px solid var(--color-border);
+	}
+
+	.amount {
+		font-size: 3rem;
+		font-weight: 700;
+		color: var(--color-primary);
+		line-height: 1;
+	}
+
+	.period {
+		color: var(--color-text-light);
+		font-size: 0.9rem;
+	}
+
+	.features-list {
+		list-style: none;
+		margin-bottom: var(--spacing-md);
+		flex: 1;
+	}
+
+	.features-list li {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-sm);
+		margin-bottom: var(--spacing-sm);
+		color: var(--color-text);
+	}
+
+	.features-list svg {
+		flex-shrink: 0;
+	}
+
+	.service-card .button {
+		width: 100%;
+	}
+
+	@media (max-width: 968px) {
+		.services-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.service-card.highlighted {
+			transform: scale(1);
+		}
+
+		.service-card.highlighted:hover {
+			transform: translateY(-5px);
+		}
+	}
+</style>

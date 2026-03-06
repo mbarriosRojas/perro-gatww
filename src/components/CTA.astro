@@ -1,0 +1,188 @@
+---
+---
+
+<section id="cta" class="cta">
+	<div class="container">
+		<div class="cta-content">
+			<div class="cta-text">
+				<h2>Comienza tu consulta hoy mismo</h2>
+				<p>Únete a miles de pacientes que confían en nuestra plataforma para cuidar su salud. Atención médica profesional a un clic de distancia.</p>
+				<ul class="benefits">
+					<li>
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+							<circle cx="12" cy="12" r="12" fill="#00c896"/>
+							<path d="M7 12L10.5 15.5L17 8.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+						Sin compromiso, cancela cuando quieras
+					</li>
+					<li>
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+							<circle cx="12" cy="12" r="12" fill="#00c896"/>
+							<path d="M7 12L10.5 15.5L17 8.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+						Primera consulta con descuento especial
+					</li>
+					<li>
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+							<circle cx="12" cy="12" r="12" fill="#00c896"/>
+							<path d="M7 12L10.5 15.5L17 8.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+						Respuesta garantizada en menos de 24h
+					</li>
+				</ul>
+			</div>
+			<div class="cta-form">
+				<form class="contact-form">
+					<h3>Agenda tu consulta</h3>
+					<div class="form-group">
+						<label for="name">Nombre completo</label>
+						<input type="text" id="name" name="name" placeholder="Juan Pérez" required />
+					</div>
+					<div class="form-group">
+						<label for="email">Correo electrónico</label>
+						<input type="email" id="email" name="email" placeholder="juan@ejemplo.com" required />
+					</div>
+					<div class="form-group">
+						<label for="phone">Teléfono</label>
+						<input type="tel" id="phone" name="phone" placeholder="+34 600 000 000" required />
+					</div>
+					<div class="form-group">
+						<label for="service">Tipo de servicio</label>
+						<select id="service" name="service" required>
+							<option value="">Selecciona un servicio</option>
+							<option value="general">Medicina General</option>
+							<option value="specialist">Especialista</option>
+							<option value="emergency">Urgencias</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label for="message">Mensaje (opcional)</label>
+						<textarea id="message" name="message" rows="3" placeholder="Describe brevemente tu consulta..."></textarea>
+					</div>
+					<button type="submit" class="button button-primary">Agendar Consulta</button>
+					<p class="privacy-note">Al enviar este formulario, aceptas nuestra política de privacidad y términos de servicio.</p>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta {
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		color: white;
+	}
+
+	.cta-content {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--spacing-lg);
+		align-items: center;
+	}
+
+	.cta-text h2 {
+		color: white;
+		margin-bottom: var(--spacing-md);
+	}
+
+	.cta-text > p {
+		font-size: 1.125rem;
+		margin-bottom: var(--spacing-md);
+		opacity: 0.95;
+		line-height: 1.7;
+	}
+
+	.benefits {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-sm);
+	}
+
+	.benefits li {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-sm);
+		font-size: 1.05rem;
+	}
+
+	.benefits svg {
+		flex-shrink: 0;
+	}
+
+	.cta-form {
+		background: white;
+		padding: var(--spacing-md);
+		border-radius: var(--border-radius);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.contact-form h3 {
+		color: var(--color-text);
+		margin-bottom: var(--spacing-md);
+		text-align: center;
+	}
+
+	.form-group {
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.form-group label {
+		display: block;
+		color: var(--color-text);
+		font-weight: 600;
+		margin-bottom: 0.5rem;
+		font-size: 0.9rem;
+	}
+
+	.form-group input,
+	.form-group select,
+	.form-group textarea {
+		width: 100%;
+		padding: 0.75rem;
+		border: 2px solid var(--color-border);
+		border-radius: var(--border-radius);
+		font-size: 1rem;
+		font-family: inherit;
+		transition: border-color 0.3s ease;
+	}
+
+	.form-group input:focus,
+	.form-group select:focus,
+	.form-group textarea:focus {
+		outline: none;
+		border-color: var(--color-primary);
+	}
+
+	.form-group textarea {
+		resize: vertical;
+	}
+
+	.contact-form .button {
+		width: 100%;
+		margin-top: var(--spacing-sm);
+	}
+
+	.privacy-note {
+		font-size: 0.75rem;
+		color: var(--color-text-light);
+		text-align: center;
+		margin-top: var(--spacing-sm);
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 968px) {
+		.cta-content {
+			grid-template-columns: 1fr;
+			gap: var(--spacing-md);
+		}
+
+		.cta-text {
+			text-align: center;
+		}
+
+		.benefits {
+			align-items: flex-start;
+		}
+	}
+</style>
